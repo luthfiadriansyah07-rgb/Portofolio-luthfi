@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05030a">
+<title>Luthfi Adriansyah — Digital Experience</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:#05030a;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;}
+body.menu-open{overflow:hidden;}
+a{text-decoration:none;color:inherit;}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;}
+::selection{background:#9b5cff;color:#fff;}
+
+:root{
+  --black:#05030a; --black2:#0b0712;
+  --purple:#8c4dff; --purple2:#c493ff;
+  --pink:#ff50d6; --white:#faf8fc;
+  --gray:#aaa1b1; --line:rgba(255,255,255,.12);
+}
+
+/* ===== PRELOADER ===== */
+#loader{position:fixed;inset:0;background:#05030a;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .8s ease,visibility .8s ease;}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-logo{font-size:clamp(40px,10vw,90px);font-weight:900;letter-spacing:-4px;}
+.loader-logo span{color:var(--purple2);}
+.loader-text{margin-top:18px;font-size:9px;letter-spacing:6px;color:#817887;}
+.loader-bar{width:160px;height:1px;margin-top:18px;background:#29212f;overflow:hidden;}
+.loader-fill{width:0;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width 1.4s ease;}
+
+/* ===== GRAIN ===== */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:9500;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grainMove .2s steps(2) infinite;}
+@keyframes grainMove{0%{transform:translate(0,0)}50%{transform:translate(-2%,1%)}100%{transform:translate(0,0)}}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;width:100%;height:80px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;z-index:7000;transition:.5s;}
+nav.scrolled{height:64px;background:rgba(5,3,10,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);}
+.logo{font-size:18px;font-weight:900;letter-spacing:4px;}
+.logo span{color:var(--purple2);}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-links a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b9b0c0;transition:.3s;}
+.nav-links a:hover,.nav-links a.active{color:#fff;}
+.nav-contact{border:1px solid rgba(255,255,255,.3);padding:10px 18px;border-radius:30px;}
+@media(max-width:760px){.nav-links{display:none;}}
+
+/* ===== HERO ===== */
+.hero{height:100svh;min-height:640px;position:relative;overflow:hidden;background:#07040d;display:flex;align-items:center;justify-content:center;}
+.city{position:absolute;inset:0;z-index:0;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 60%,rgba(130,65,255,.35),transparent 35%),
+             linear-gradient(180deg,#120720 0%,#08040e 55%,#030207 100%);}
+.city-sky{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1px);background-size:100px 100px;opacity:.22;}
+.moon{position:absolute;width:150px;height:150px;border-radius:50%;top:12%;left:50%;transform:translateX(-50%);
+  background:radial-gradient(circle at 40% 35%,#fff,#d7baff 50%,#7440b7);box-shadow:0 0 90px rgba(170,100,255,.5);}
+.buildings{position:absolute;left:0;right:0;bottom:0;height:52%;display:flex;align-items:flex-end;justify-content:center;gap:6px;transform:perspective(700px) rotateX(4deg);}
+.building{position:relative;width:clamp(22px,5vw,70px);background:linear-gradient(180deg,#171020,#050309);border-top:1px solid rgba(167,101,255,.3);}
+.building::before{content:"";position:absolute;inset:6px;
+  background-image:linear-gradient(rgba(179,115,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(179,115,255,.35) 1px,transparent 1px);
+  background-size:10px 15px;opacity:.5;}
+.b1{height:36%}.b2{height:60%}.b3{height:44%}.b4{height:74%}.b5{height:50%}
+.b6{height:82%}.b7{height:46%}.b8{height:66%}.b9{height:40%}.b10{height:70%}.b11{height:55%}.b12{height:34%}
+.city-grid{position:absolute;left:-25%;width:150%;height:42%;bottom:-18%;
+  background-image:linear-gradient(rgba(146,79,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(146,79,255,.25) 1px,transparent 1px);
+  background-size:52px 52px;transform:perspective(320px) rotateX(62deg);opacity:.4;}
+.hero-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(4,2,8,.25),transparent 40%,rgba(4,2,8,.92));}
+.hero-vignette{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at center,transparent 15%,rgba(0,0,0,.72) 100%);}
+
+.hero-content{position:relative;z-index:10;width:90%;max-width:1200px;text-align:center;margin-top:20px;}
+.hero-kicker{font-size:10px;letter-spacing:6px;text-transform:uppercase;color:#d0c4da;margin-bottom:26px;opacity:0;transform:translateY(24px);animation:intro .9s .4s forwards;}
+.hero-title{font-size:clamp(48px,15vw,150px);font-weight:900;line-height:.85;letter-spacing:-4px;text-transform:uppercase;opacity:0;transform:scale(.94) translateY(40px);animation:titleIntro 1.3s .5s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-title .grad{background:linear-gradient(120deg,#fff 10%,#d5c0ff 35%,#8b4eff 70%,#ff55d6);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-subtitle{max-width:520px;margin:32px auto 0;color:#c0b7c9;line-height:1.8;font-size:13.5px;opacity:0;transform:translateY(24px);animation:intro 1s .95s forwards;}
+.hero-buttons{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(24px);animation:intro 1s 1.15s forwards;}
+.button{display:inline-flex;align-items:center;justify-content:center;min-width:150px;padding:14px 24px;border-radius:50px;font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:.4s;}
+.button-white{background:#fff;color:#07040c;}
+.button-white:hover{transform:translateY(-4px);box-shadow:0 16px 50px rgba(255,255,255,.16);}
+.button-outline{border:1px solid rgba(255,255,255,.3);}
+.button-outline:hover{border-color:#fff;transform:translateY(-4px);}
+@keyframes intro{to{opacity:1;transform:translateY(0);}}
+@keyframes titleIntro{to{opacity:1;transform:scale(1) translateY(0);}}
+
+.hero-scroll{position:absolute;z-index:10;bottom:22px;left:50%;transform:translateX(-50%);text-align:center;color:#99909f;font-size:8px;letter-spacing:4px;}
+.hero-scroll-line{width:1px;height:44px;margin:10px auto 0;background:linear-gradient(#fff,transparent);animation:scrollLine 2s infinite;}
+@keyframes scrollLine{50%{transform:translateY(12px);}}
+
+/* ===== SCROLL STORY (sticky camera) ===== */
+.story{position:relative;min-height:400vh;background:#06030b;}
+.story-sticky{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.story-world{position:absolute;inset:-15%;
+  background:radial-gradient(circle at 50% 45%,rgba(128,66,255,.28),transparent 28%),linear-gradient(180deg,#10061d,#05030a);}
+.camera-orb{position:absolute;width:min(70vw,700px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(178,125,255,.18);box-shadow:0 0 90px rgba(123,64,255,.1);}
+.camera-orb::before{content:"";position:absolute;inset:15%;border:1px solid rgba(255,255,255,.08);border-radius:50%;}
+.story-text{position:relative;z-index:5;width:90%;max-width:1100px;text-align:center;}
+.story-small{font-size:9px;letter-spacing:5px;color:#8d8397;margin-bottom:20px;}
+.story-title{font-size:clamp(34px,9vw,110px);line-height:.92;letter-spacing:-3px;font-weight:900;text-transform:uppercase;transition:opacity .2s,transform .2s;}
+.story-title em{color:var(--purple2);font-style:normal;}
+.story-description{max-width:460px;margin:26px auto 0;color:#a59cae;line-height:1.8;font-size:12.5px;transition:opacity .2s,transform .2s;}
+.story-counter{position:absolute;right:5vw;bottom:28px;z-index:10;font-size:10px;letter-spacing:4px;color:#77707e;}
+.story-stage{display:none;}
+.story-stage.active{display:block;}
+
+/* ===== MARQUEE ===== */
+.marquee{position:relative;overflow:hidden;background:#0a0610;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;}
+.marquee-track{display:flex;width:max-content;animation:marquee 22s linear infinite;}
+.marquee-item{white-space:nowrap;font-size:clamp(30px,7vw,72px);font-weight:900;letter-spacing:-2px;padding-right:36px;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);}
+.marquee-item span{color:#fff;-webkit-text-stroke:0;}
+@keyframes marquee{to{transform:translateX(-50%);}}
+
+/* ===== SECTION SHELL ===== */
+.section{position:relative;padding:110px 6vw;overflow:hidden;}
+.section-dark{background:#07040c;}
+.section-purple{background:radial-gradient(circle at 50% 20%,rgba(123,63,240,.12),transparent 35%),#0b0712;}
+.label{font-size:9px;letter-spacing:5px;color:#827888;text-transform:uppercase;margin-bottom:20px;}
+.heading{font-size:clamp(34px,8vw,84px);line-height:.9;letter-spacing:-2px;font-weight:900;text-transform:uppercase;}
+.heading em{color:var(--purple2);font-style:normal;}
+.intro{max-width:520px;margin-top:26px;color:#99909f;font-size:13.5px;line-height:1.9;}
+
+/* ===== ABOUT ===== */
+.about-grid{display:grid;grid-template-columns:1fr;gap:50px;margin-top:60px;align-items:center;}
+@media(min-width:900px){.about-grid{grid-template-columns:1fr 1fr;}}
+.about-image{height:360px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at center,rgba(149,78,255,.45),transparent 35%),linear-gradient(145deg,#271046,#08040e);
+  border:1px solid rgba(255,255,255,.1);}
+.about-image::before{content:"L";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:280px;font-weight:900;color:rgba(255,255,255,.03);}
+.about-circle{position:absolute;width:200px;height:200px;left:50%;top:50%;transform:translate(-50%,-50%);
+  border:1px solid rgba(189,145,255,.4);border-radius:50%;animation:rotateCircle 14s linear infinite;}
+.about-circle::after{content:"";position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;top:-3.5px;left:50%;box-shadow:0 0 22px #fff;}
+@keyframes rotateCircle{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.about-content h3{font-size:clamp(24px,4vw,42px);line-height:1.15;margin-bottom:24px;}
+.about-content p{color:#98909e;line-height:1.9;margin-bottom:16px;font-size:13.5px;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;}
+.stat{border-top:1px solid rgba(255,255,255,.15);padding-top:16px;}
+.stat strong{display:block;font-size:30px;font-weight:500;}
+.stat small{font-size:8.5px;color:#716977;letter-spacing:1px;display:block;margin-top:4px;}
+
+/* ===== SERVICES ===== */
+.service-list{margin-top:70px;}
+.service{min-height:110px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.12);padding:22px 0;position:relative;transition:.4s;}
+.service:last-child{border-bottom:1px solid rgba(255,255,255,.12);}
+.service:hover{background:rgba(140,77,255,.05);padding-left:14px;}
+.service-num{font-size:10px;color:#5c5566;width:36px;flex:none;}
+.service-name{font-size:clamp(18px,4vw,34px);font-weight:700;letter-spacing:-.5px;flex:1;min-width:180px;}
+.service-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8d8397;}
+
+/* ===== PROJECTS ===== */
+.proj-list{margin-top:60px;display:flex;flex-direction:column;gap:14px;}
+.proj-item{position:relative;border-radius:16px;overflow:hidden;padding:34px 28px;min-height:150px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(150deg,#1a0f2e,#08040e);border:1px solid rgba(255,255,255,.08);
+  opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.proj-item.in{opacity:1;transform:translateY(0);}
+.proj-item .glow{position:absolute;inset:0;opacity:.6;}
+.proj-item h4{position:relative;z-index:2;font-size:clamp(20px,4vw,32px);font-weight:800;}
+.proj-item p{position:relative;z-index:2;color:#b7aec1;font-size:12px;margin-top:6px;}
+.p1 .glow{background:radial-gradient(circle at 80% 0%,rgba(255,80,214,.18),transparent 60%);}
+.p2 .glow{background:radial-gradient(circle at 80% 0%,rgba(76,209,140,.18),transparent 60%);}
+.p3 .glow{background:radial-gradient(circle at 80% 0%,rgba(255,180,80,.18),transparent 60%);}
+.p4 .glow{background:radial-gradient(circle at 80% 0%,rgba(255,120,90,.18),transparent 60%);}
+.p5 .glow{background:radial-gradient(circle at 80% 0%,rgba(140,77,255,.22),transparent 60%);}
+
+/* ===== CONTACT ===== */
+.contact-inner{text-align:center;}
+.contact-inner .heading{margin:0 auto;}
+.contact-buttons{margin-top:40px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+footer{padding:34px 6vw;text-align:center;font-size:10px;letter-spacing:2px;color:#5c5566;border-top:1px solid var(--line);}
+
+@media(prefers-reduced-motion:reduce){
+  .grain,.hero-scroll-line,.about-circle,.marquee-track{animation:none!important;}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">L<span>A</span></div>
+  <div class="loader-text">WEB DEVELOPER PORTFOLIO</div>
+  <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+</div>
+<div class="grain"></div>
+
+<nav id="nav">
+  <div class="logo">L<span>A</span>.</div>
+  <ul class="nav-links">
+    <li><a href="#about" class="nl">About</a></li>
+    <li><a href="#services" class="nl">Services</a></li>
+    <li><a href="#projects" class="nl">Projects</a></li>
+    <li><a href="#contact" class="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="city">
+    <div class="city-sky"></div>
+    <div class="moon"></div>
+    <div class="city-grid"></div>
+    <div class="buildings">
+      <div class="building b1"></div><div class="building b2"></div><div class="building b3"></div>
+      <div class="building b4"></div><div class="building b5"></div><div class="building b6"></div>
+      <div class="building b7"></div><div class="building b8"></div><div class="building b9"></div>
+      <div class="building b10"></div><div class="building b11"></div><div class="building b12"></div>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <div class="hero-kicker">Web Developer · Portfolio 2025</div>
+    <h1 class="hero-title"><span class="grad">Luthfi</span><br>Adriansyah</h1>
+    <p class="hero-subtitle">Saya merancang dan membangun website untuk bisnis — dari restoran, coffee shop, hingga identitas digital pribadi — dengan desain yang dibuat khusus untuk tiap klien.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="button button-white">Lihat Project</a>
+      <a href="#contact" class="button button-outline">Hubungi Saya</a>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL<div class="hero-scroll-line"></div></div>
+</section>
+
+<!-- ===== SCROLL STORY ===== -->
+<section class="story" id="storySection">
+  <div class="story-sticky">
+    <div class="story-world" id="storyWorld"></div>
+    <div class="camera-orb" id="cameraOrb"></div>
+    <div class="story-text">
+      <div class="story-stage active" data-stage="0">
+        <div class="story-small">01 — Pendekatan</div>
+        <h2 class="story-title">Dibangun dari <em>ide</em>, bukan template</h2>
+        <p class="story-description">Setiap website dimulai dari memahami bisnis klien, bukan menempel desain siap pakai.</p>
+      </div>
+      <div class="story-stage" data-stage="1">
+        <div class="story-small">02 — Proses</div>
+        <h2 class="story-title">Desain, kode, <em>iterasi</em></h2>
+        <p class="story-description">Dari konsep visual sampai implementasi HTML, CSS, dan JavaScript — dikerjakan langsung, revisi cepat.</p>
+      </div>
+      <div class="story-stage" data-stage="2">
+        <div class="story-small">03 — Hasil</div>
+        <h2 class="story-title">Website yang <em>bekerja</em> untuk bisnis</h2>
+        <p class="story-description">Bukan sekadar tampil bagus — tapi membantu klien terlihat profesional dan mudah dihubungi pelanggan.</p>
+      </div>
+    </div>
+    <div class="story-counter" id="storyCounter">01 / 03</div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">WEB DEVELOPER <span>—</span></div>
+    <div class="marquee-item">UI / UX <span>—</span></div>
+    <div class="marquee-item">FRONTEND <span>—</span></div>
+    <div class="marquee-item">WEB DEVELOPER <span>—</span></div>
+    <div class="marquee-item">UI / UX <span>—</span></div>
+    <div class="marquee-item">FRONTEND <span>—</span></div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="section section-dark" id="about">
+  <div class="label">Profil</div>
+  <h2 class="heading">Hello, I'm <em>Luthfi</em></h2>
+  <p class="intro">Pemilik jasa pembuatan website. Saya membangun website untuk klien kuliner dan bisnis personal, dengan pendekatan desain yang disesuaikan dengan karakter tiap brand.</p>
+
+  <div class="about-grid">
+    <div class="about-image">
+      <div class="about-circle"></div>
+    </div>
+    <div class="about-content">
+      <h3>Web developer yang fokus pada desain sekaligus fungsi.</h3>
+      <p>Mengerjakan sendiri seluruh proses — dari konsep desain, palet warna, tipografi, sampai implementasi kode HTML, CSS, dan JavaScript.</p>
+      <p>Beberapa proyek terakhir termasuk sistem pemesanan otomatis yang terhubung langsung ke WhatsApp.</p>
+      <div class="stats">
+        <div class="stat"><strong>5</strong><small>PROJECT DIKERJAKAN</small></div>
+        <div class="stat"><strong>3</strong><small>BAHASA INTI DIKUASAI</small></div>
+        <div class="stat"><strong>1:1</strong><small>DESAIN KHUSUS TIAP KLIEN</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section section-purple" id="services">
+  <div class="label">Layanan</div>
+  <h2 class="heading">Apa yang saya <em>kerjakan</em></h2>
+  <div class="service-list">
+    <div class="service"><span class="service-num">01</span><span class="service-name">Website Restoran & UMKM</span><span class="service-tag">Design + Build</span></div>
+    <div class="service"><span class="service-num">02</span><span class="service-name">Landing Page Bisnis</span><span class="service-tag">Design + Build</span></div>
+    <div class="service"><span class="service-num">03</span><span class="service-name">Sistem Pemesanan WhatsApp Otomatis</span><span class="service-tag">Integration</span></div>
+    <div class="service"><span class="service-num">04</span><span class="service-name">Portofolio Personal & Bisnis</span><span class="service-tag">Design + Build</span></div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="section section-dark" id="projects">
+  <div class="label">Recap 2025</div>
+  <h2 class="heading">Selected <em>Projects</em></h2>
+  <div class="proj-list">
+    <div class="proj-item p1"><div class="glow"></div><h4>Bakmi Kota Lama 1819</h4><p>Website heritage Chinese-Indonesian noodle house</p></div>
+    <div class="proj-item p2"><div class="glow"></div><h4>Nasi Gudeg Mbak Mur</h4><p>Website restoran bergaya modern-tradisional</p></div>
+    <div class="proj-item p3"><div class="glow"></div><h4>Luthfi Coffee</h4><p>Coffee shop dark premium dengan order otomatis ke WhatsApp</p></div>
+    <div class="proj-item p4"><div class="glow"></div><h4>Sate Tongseng Pak Marso</h4><p>Website restoran Solo × Modern</p></div>
+    <div class="proj-item p5"><div class="glow"></div><h4>Personal Portfolio</h4><p>Identitas web developer milik sendiri</p></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section section-purple contact-inner" id="contact">
+  <div class="label
